@@ -1,0 +1,9 @@
+# Large design files
+images/*.fig
+*.fig
+
+# Local setup
+asset_dictionary.html
+node_modules/
+.DS_Store
+Thumbs.db

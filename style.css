@@ -1,0 +1,307 @@
+/* Custom Styles for TOP_ver3 Hero Section */
+
+:root {
+    --text-primary: #333333;
+    --text-highlight: #e8002b;
+    --btn-line: #45a829;
+    --btn-contact: #ff931e;
+    --btn-recruit: #589be1;
+    --white: #ffffff;
+    --header-height: 100px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    color: var(--text-primary);
+    line-height: 1.5;
+    background-color: #f5f5f5; /* Light fallback */
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+.header {
+    width: 100%;
+    height: var(--header-height);
+    background-color: var(--white);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Slight shadow for depth */
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+}
+
+.logo img {
+    height: 102px; /* Set from design image 5 */
+}
+
+.nav {
+    display: flex;
+    align-items: flex-end; /* Align to bottom like in design */
+    height: 100%;
+    padding-bottom: 20px;
+}
+
+.nav-list {
+    display: flex;
+    gap: 30px; /* spacing between nav items */
+}
+
+.nav-item {
+    display: flex;
+}
+
+.nav-item a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: opacity 0.3s ease;
+}
+
+.nav-item a:hover {
+    opacity: 0.7; /* hover state specified in pencil */
+}
+
+.nav-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 31px; /* max height for icons from design */
+}
+
+.nav-icon img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-text {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.header-actions {
+    display: flex;
+    height: 100%;
+}
+
+.btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 154px;
+    height: 100%;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    transition: opacity 0.3s ease;
+    gap: 8px; /* gap between icon and text */
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+.btn-icon {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+}
+
+.btn-line {
+    background-color: var(--btn-line);
+}
+
+.btn-contact {
+    background-color: var(--btn-contact);
+}
+
+.btn-recruit {
+    background-color: var(--btn-recruit);
+    width: 155px; /* slightly wider in design */
+}
+
+/* =========================================
+   HERO FV (First View)
+========================================= */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 1065px; /* Cover the content */
+    margin-top: calc(var(--header-height) - 40px); /* Reduce gap */
+    background-color: #e5f9ff;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    width: 1920px;
+    height: 100%;
+    margin: 0 auto;
+    /* Translate the group coordinates to our relative container */
+    transform-origin: top center;
+}
+
+/* Ensure responsiveness for smaller screens by scaling */
+@media screen and (max-width: 1920px) {
+    .hero-content {
+        transform: scale(calc(100vw / 1920));
+    }
+    .hero {
+        height: calc(1065px * (100vw / 1920));
+        margin-top: calc(var(--header-height) * (100vw / 1920) - 40px);
+    }
+}
+
+.hero-item {
+    position: absolute;
+}
+
+/* Background elements should fill width and be centered */
+.hero-bg {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    left: 0;
+}
+
+#hero-dots {
+    top: 0;
+    z-index: 1;
+}
+
+#hero-rainbow {
+    top: 350px;
+    z-index: 2;
+}
+
+#hero-title {
+    width: 1088px;
+    height: 736px;
+    left: 407px;
+    top: -25px; /* Shifted up significantly to remove visual gap */
+    z-index: 4;
+}
+
+#hero-sun {
+    width: 436px;
+    height: 238px;
+    left: 1172px;
+    top: 489px; /* 529 - 40 */
+    z-index: 3;
+}
+
+#hero-badges {
+    width: 1188px;
+    height: 342px;
+    left: 342px;
+    top: 651px; /* 691 - 40 */
+    z-index: 5;
+}
+
+#char-woman {
+    width: 373px;
+    height: 708px;
+    left: 1476px;
+    top: 90px; /* 130 - 40 */
+    z-index: 6;
+    transition: transform 0.3s ease;
+}
+#char-woman:hover { transform: translateY(-10px); }
+
+#char-boy {
+    width: 389px;
+    height: 766px;
+    left: 43px;
+    top: 50px; /* 90 - 40 */
+    z-index: 7;
+    transition: transform 0.3s ease;
+}
+#char-boy:hover { transform: translateY(-10px); }
+
+#char-grandpa {
+    width: 410px;
+    height: 720px;
+    left: 1528px;
+    top: 310px; /* 350 - 40 */
+    z-index: 8;
+    transition: transform 0.3s ease;
+}
+#char-grandpa:hover { transform: translateY(-10px); }
+
+#char-grandma {
+    width: 382px;
+    height: 605px;
+    left: 20px;
+    top: 408px; /* 448 - 40 */
+    z-index: 9;
+    transition: transform 0.3s ease;
+}
+#char-grandma:hover { transform: translateY(-10px); }
+
+/* BIRDS */
+#hero-bird-1 {
+    width: 456px;
+    height: 267px;
+    left: 772px;
+    top: 1088px; /* 1128 - 40 */
+    z-index: 10;
+    pointer-events: none;
+}
+
+#hero-bird-2 {
+    width: 456px;
+    height: 267px;
+    left: 1560px;
+    top: 1014px; /* 1054 - 40 */
+    z-index: 11;
+    pointer-events: none;
+    transform: scaleX(-1);
+}
+
